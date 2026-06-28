@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account – TesterMandi</title>
+  <meta name="description" content="Request deletion of your TesterMandi account and all associated data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #4F46E5;
+      --primary-dark: #3730A3;
+      --secondary: #7C3AED;
+      --danger: #DC2626;
+      --danger-light: #FEF2F2;
+      --danger-border: #FECACA;
+      --success: #059669;
+      --bg: #F8FAFF;
+      --card: #ffffff;
+      --border: #E5E7EB;
+      --text-primary: #111827;
+      --text-secondary: #6B7280;
+      --text-hint: #9CA3AF;
+      --radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.7;
+      font-size: 15px;
+      min-height: 100vh;
+    }
+
+    /* ── Hero ──────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, #7F1D1D 0%, #DC2626 50%, #EF4444 100%);
+      padding: 56px 24px 76px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 50%, rgba(255,255,255,0.07) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+
+    .hero-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      margin-bottom: 20px;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(8px);
+    }
+    .hero-icon svg { width: 34px; height: 34px; }
+
+    .hero h1 {
+      color: #fff;
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: rgba(255,255,255,0.78);
+      font-size: 15px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.92);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+    .hero-badge svg { width: 13px; height: 13px; }
+
+    /* ── Wave ────────────────────────────────────────────────── */
+    .wave { display: block; width: 100%; height: 56px; margin-top: -2px; }
+
+    /* ── Container ───────────────────────────────────────────── */
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── Card ────────────────────────────────────────────────── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-icon svg { width: 20px; height: 20px; }
+    .icon-red    { background: linear-gradient(135deg, #DC2626, #EF4444); }
+    .icon-purple { background: linear-gradient(135deg, #4F46E5, #7C3AED); }
+    .icon-orange { background: linear-gradient(135deg, #F59E0B, #F97316); }
+    .icon-green  { background: linear-gradient(135deg, #059669, #10B981); }
+
+    .card h2 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text-primary);
+    }
+    .card p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* ── Warning banner ──────────────────────────────────────── */
+    .warning {
+      background: var(--danger-light);
+      border: 1.5px solid var(--danger-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+    .warning svg { width: 20px; height: 20px; color: var(--danger); flex-shrink: 0; margin-top: 1px; }
+    .warning-text { font-size: 13.5px; color: #7F1D1D; line-height: 1.55; }
+    .warning-text strong { font-weight: 700; display: block; margin-bottom: 3px; font-size: 14px; }
+
+    /* ── Data deletion list ──────────────────────────────────── */
+    .delete-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 4px 0 16px;
+    }
+    .delete-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      padding: 10px 14px;
+      background: #FEF2F2;
+      border-radius: 10px;
+      border: 1px solid #FECACA;
+    }
+    .delete-list li svg {
+      width: 16px;
+      height: 16px;
+      color: var(--danger);
+      flex-shrink: 0;
+    }
+    .delete-list li span { font-weight: 600; color: #991B1B; }
+
+    /* ── Keep list ───────────────────────────────────────────── */
+    .keep-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .keep-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .keep-list li::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: var(--text-hint);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── Steps ───────────────────────────────────────────────── */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 4px;
+    }
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(79,70,229,0.3);
+    }
+    .step-body { padding-top: 4px; }
+    .step-body strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+    .step-body p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .step-connector {
+      width: 2px;
+      height: 14px;
+      background: linear-gradient(to bottom, #7C3AED, transparent);
+      margin-left: 15px;
+    }
+
+    /* ── Form ────────────────────────────────────────────────── */
+    .form-group { margin-bottom: 18px; }
+    .form-group:last-of-type { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 7px;
+    }
+    label span { color: var(--danger); margin-left: 2px; }
+
+    input[type="email"],
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--text-primary);
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+    }
+    textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--text-hint);
+      margin-top: 5px;
+    }
+
+    /* ── Confirm checkbox ────────────────────────────────────── */
+    .confirm-box {
+      background: #FEF2F2;
+      border: 1.5px solid #FECACA;
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+    .confirm-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      padding: 0;
+      margin-top: 2px;
+      accent-color: var(--danger);
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .confirm-box label {
+      font-size: 13.5px;
+      color: #7F1D1D;
+      font-weight: 500;
+      margin: 0;
+      cursor: pointer;
+      line-height: 1.55;
+    }
+    .confirm-box label strong { font-weight: 700; }
+
+    /* ── Submit button ───────────────────────────────────────── */
+    .btn-delete {
+      width: 100%;
+      height: 54px;
+      background: linear-gradient(135deg, #DC2626, #EF4444);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(220,38,38,0.35);
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-delete:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-delete:active { transform: translateY(0); }
+    .btn-delete:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-delete svg { width: 20px; height: 20px; }
+
+    /* ── Success state ───────────────────────────────────────── */
+    #success-msg {
+      display: none;
+      background: #F0FDF4;
+      border: 1.5px solid #BBF7D0;
+      border-radius: 14px;
+      padding: 28px 24px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    #success-msg .success-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #059669, #10B981);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 6px 20px rgba(5,150,105,0.3);
+    }
+    #success-msg .success-icon svg { width: 26px; height: 26px; }
+    #success-msg h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #065F46;
+      margin-bottom: 8px;
+    }
+    #success-msg p {
+      font-size: 13.5px;
+      color: #047857;
+      line-height: 1.6;
+    }
+
+    /* ── Alternative method ──────────────────────────────────── */
+    .alt-method {
+      background: linear-gradient(135deg, rgba(79,70,229,0.05), rgba(124,58,237,0.05));
+      border: 1px solid rgba(79,70,229,0.15);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .alt-method-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .alt-method-icon svg { width: 19px; height: 19px; }
+    .alt-method-body { flex: 1; }
+    .alt-method-body p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .alt-method-body a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 13.5px;
+    }
+    .alt-method-body a:hover { text-decoration: underline; }
+
+    /* ── Timeline card ───────────────────────────────────────── */
+    .timeline {
+      display: flex;
+      gap: 0;
+      margin-top: 4px;
+    }
+    .timeline-item {
+      flex: 1;
+      text-align: center;
+      position: relative;
+    }
+    .timeline-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: 60%;
+      width: 80%;
+      height: 2px;
+      background: linear-gradient(to right, #4F46E5, #E5E7EB);
+    }
+    .timeline-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+      box-shadow: 0 4px 10px rgba(79,70,229,0.25);
+    }
+    .timeline-dot svg { width: 17px; height: 17px; }
+    .timeline-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+    .timeline-sub {
+      font-size: 10.5px;
+      color: var(--text-hint);
+    }
+
+    /* ── Footer ──────────────────────────────────────────────── */
+    footer {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-hint);
+    }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+    footer strong { color: var(--primary); }
+
+    /* ── Responsive ──────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .hero { padding: 44px 20px 64px; }
+      .card { padding: 22px 18px; }
+      .timeline-item:not(:last-child)::after { display: none; }
+      .timeline { flex-direction: column; gap: 14px; }
+      .timeline-item { display: flex; align-items: center; gap: 14px; text-align: left; }
+      .timeline-dot { margin: 0; flex-shrink: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Hero ──────────────────────────────────────────────────────── -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+        <path d="M10 11v6"/><path d="M14 11v6"/>
+        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+      </svg>
+    </div>
+    <h1>Delete My Account</h1>
+    <p>Permanently remove your TesterMandi account and all associated data from our servers.</p>
+    <span class="hero-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      This action cannot be undone
+    </span>
+  </div>
+</header>
+
+<svg class="wave" viewBox="0 0 1440 56" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <path d="M0,28 C360,56 1080,0 1440,28 L1440,56 L0,56 Z" fill="#F8FAFF"/>
+</svg>
+
+<div class="container">
+
+  <!-- ── Warning ──────────────────────────────────────────────── -->
+  <div class="warning">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+      <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+    </svg>
+    <div class="warning-text">
+      <strong>Permanent Action — Cannot Be Reversed</strong>
+      Once your account is deleted, all your data is permanently removed. You will lose access to all your app listings, swap history, chat conversations, and testing records. This cannot be undone.
+    </div>
+  </div>
+
+  <!-- ── What gets deleted ─────────────────────────────────────── -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-red">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+        </svg>
+      </div>
+      <h2>What Will Be Deleted</h2>
+    </div>
+
+    <ul class="delete-list">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <div><span>Account &amp; Profile</span> — your name, email, and developer profile</div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <div><span>App Listings</span> — all apps you have posted on TesterMandi</div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <div><span>Swap Requests</span> — all sent and received swap requests</div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <div><span>Testing Records</span> — participation history and proof submissions</div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <div><span>Chat Messages</span> — all conversations with other developers</div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <div><span>Notifications &amp; FCM Token</span> — all in-app notifications and push token</div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <div><span>Proof Screenshots</span> — all uploaded testing proof images</div>
+      </li>
+    </ul>
+
+    <p style="font-size:13px; color: var(--text-hint); margin-top: 6px;">
+      Note: If you are an active tester in someone else's app, your participation record will also be removed and the app owner will be notified.
+    </p>
+  </div>
+
+  <!-- ── Process timeline ──────────────────────────────────────── -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <h2>How Long It Takes</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <div class="timeline-label">Submit Request</div>
+        <div class="timeline-sub">Fill form below</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <div class="timeline-label">Confirmation</div>
+        <div class="timeline-sub">Within 24 hours</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          </svg>
+        </div>
+        <div class="timeline-label">Data Deleted</div>
+        <div class="timeline-sub">Within 7 days</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="timeline-label">Complete</div>
+        <div class="timeline-sub">Email sent to you</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Request Form ──────────────────────────────────────────── -->
+  <div class="card" id="form-card">
+    <div class="card-header">
+      <div class="card-icon icon-orange">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+      </div>
+      <h2>Submit Deletion Request</h2>
+    </div>
+
+    <form id="delete-form" novalidate>
+      <div class="form-group">
+        <label for="email">Registered Email Address <span>*</span></label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+        <p class="field-hint">Must match the email used to create your TesterMandi account.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="display-name">Display Name <span>*</span></label>
+        <input type="text" id="display-name" name="display_name" placeholder="Your name as shown in the app" required />
+      </div>
+
+      <div class="form-group">
+        <label for="reason">Reason for Deletion</label>
+        <select id="reason" name="reason">
+          <option value="">Select a reason (optional)</option>
+          <option value="no_longer_needed">No longer need the app</option>
+          <option value="privacy_concerns">Privacy concerns</option>
+          <option value="switching_alternative">Switching to an alternative</option>
+          <option value="bad_experience">Bad experience</option>
+          <option value="temporary_break">Taking a break</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Additional Notes</label>
+        <textarea id="notes" name="notes" placeholder="Any additional information or feedback (optional)…"></textarea>
+      </div>
+
+      <!-- Confirm checkbox -->
+      <div class="confirm-box" onclick="document.getElementById('confirm').click()">
+        <input type="checkbox" id="confirm" name="confirm" />
+        <label for="confirm" onclick="event.stopPropagation()">
+          I understand that <strong>deleting my account is permanent and irreversible</strong>. All my data including app listings, swap history, chat messages, and testing records will be permanently deleted and cannot be recovered.
+        </label>
+      </div>
+
+      <button type="submit" class="btn-delete" id="submit-btn" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          <path d="M10 11v6"/><path d="M14 11v6"/>
+        </svg>
+        Delete My Account Permanently
+      </button>
+    </form>
+
+    <!-- Success message -->
+    <div id="success-msg">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <h3>Request Submitted Successfully</h3>
+      <p>Your deletion request has been received. We will send a confirmation to your email within <strong>24 hours</strong> and complete the deletion within <strong>7 business days</strong>.<br/><br/>Thank you for using TesterMandi.</p>
+    </div>
+
+    <!-- Alternative email method -->
+    <div class="alt-method">
+      <div class="alt-method-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <div class="alt-method-body">
+        <p style="font-weight:700; color: var(--text-primary); margin-bottom:3px;">Prefer email?</p>
+        <p>Send a deletion request directly to <a href="mailto:examsolvingofficial@gmail.com?subject=Account%20Deletion%20Request%20%E2%80%93%20TesterMandi&body=Hello%2C%0A%0AI%20would%20like%20to%20permanently%20delete%20my%20TesterMandi%20account.%0A%0ARegistered%20Email%3A%20%0ADisplay%20Name%3A%20%0A%0APlease%20confirm%20deletion%20of%20all%20my%20data.%0A%0AThank%20you.">examsolvingofficial@gmail.com</a> with subject line <strong>"Account Deletion Request – TesterMandi"</strong></p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Footer ────────────────────────────────────────────────────── -->
+<footer>
+  <p>&copy; 2025 <strong>TesterMandi</strong>. All rights reserved.</p>
+  <p style="margin-top:8px;">
+    <a href="index.html">Privacy Policy</a>
+    &nbsp;·&nbsp;
+    <a href="mailto:examsolvingofficial@gmail.com">Contact Us</a>
+  </p>
+</footer>
+
+<script>
+  const confirmBox = document.getElementById('confirm');
+  const submitBtn  = document.getElementById('submit-btn');
+  const form       = document.getElementById('delete-form');
+  const successMsg = document.getElementById('success-msg');
+
+  // Enable button only when checkbox is ticked
+  confirmBox.addEventListener('change', () => {
+    submitBtn.disabled = !confirmBox.checked;
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const email = document.getElementById('email').value.trim();
+    const name  = document.getElementById('display-name').value.trim();
+
+    if (!email || !name) {
+      alert('Please fill in your email address and display name.');
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+
+    const reason = document.getElementById('reason').value;
+    const notes  = document.getElementById('notes').value.trim();
+
+    const reasonText = reason
+      ? document.getElementById('reason').options[document.getElementById('reason').selectedIndex].text
+      : 'Not specified';
+
+    const subject = encodeURIComponent('Account Deletion Request – TesterMandi');
+    const body = encodeURIComponent(
+      `Hello TesterMandi Team,\n\nI would like to permanently delete my TesterMandi account.\n\nRegistered Email: ${email}\nDisplay Name: ${name}\nReason: ${reasonText}\n${notes ? `Additional Notes: ${notes}\n` : ''}\nI understand this action is irreversible and all my data will be permanently deleted.\n\nThank you.`
+    );
+
+    // Open mail client
+    window.location.href = `mailto:examsolvingofficial@gmail.com?subject=${subject}&body=${body}`;
+
+    // Show success message
+    setTimeout(() => {
+      form.style.display = 'none';
+      successMsg.style.display = 'block';
+      successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 600);
+  });
+</script>
+
+</body>
+</html>
